@@ -1,0 +1,4 @@
+openai
+opensearch-py
+numpy
+boto3

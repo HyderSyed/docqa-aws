@@ -1,0 +1,7 @@
+# Always use LF line endings, even on Windows: the shell scripts (including the one that runs inside the Linux
+# build container) break with CRLF.
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.html text eol=lf

@@ -1,0 +1,18 @@
+# Secrets and local state - never commit these
+.env
+*.pem
+*.key
+
+# Your own documents and derived data stay out of the repository by default
+chunks/
+embeddings/
+*.pdf
+
+# Build output
+deploy/build/
+deploy/docqa-lambda.zip
+__pycache__/
+*.pyc
+
+# Logs and caches
+*.log
