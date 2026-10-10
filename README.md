@@ -56,7 +56,8 @@ chunks/
   faq/0001.md
 ```
 
-Then create the embeddings file that the deploy uploads:
+Then create the embeddings file that the deploy uploads (skip this if you already copied `embeddings/` over from
+**docqa-ingest**, see below):
 
 ```bash
 pip install -r requirements.txt
@@ -64,8 +65,16 @@ export OPENAI_API_KEY='...'
 python embed_chunks.py        # writes embeddings/text-embedding-3-large.npz
 ```
 
-How you turn PDFs or web pages into chunks is up to you. Smaller chunks that each cover one idea, and end with a source
-tag, work best. This repository does not include any documents.
+**Starting from PDFs?** Use the companion repository **docqa-ingest**. It converts PDF pages into chunks (each ending with a
+source line) and creates the embeddings file. Clone the two repositories **side by side** in the same parent folder, follow the
+`docqa-ingest` README, and its last step copies `chunks/` and `embeddings/` into this folder. Then continue with step 2 below.
+
+```bash
+git clone https://github.com/<owner>/docqa-ingest.git     # replace <owner> with the GitHub account that owns it
+```
+
+**Starting from something else** (web pages, text files)? Write your own chunks. Smaller chunks that each cover one idea, and
+end with a source tag, work best. This repository does not include any documents.
 
 Optionally edit `system_prompt.py` to describe your documents and your answering rules.
 
